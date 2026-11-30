@@ -2,7 +2,8 @@
 
 A backend REST API where users register, log in, and manage their own tasks. Built with Java and Spring Boot as a learning project.
 
-**Live demo:** coming soon
+**Live demo:** https://taskmanager-api-qt72.onrender.com  
+*(Hosted on Render's free tier: the server sleeps after 15 minutes of inactivity, so the first request after idle may take up to ~1 minute to wake up. Note: Render's free PostgreSQL database expires 30 days after creation unless recreated or migrated.)*
 
 ## Tech stack
 
@@ -10,7 +11,7 @@ A backend REST API where users register, log in, and manage their own tasks. Bui
 - Spring Security with JWT login
 - PostgreSQL with Spring Data JPA / Hibernate
 - JUnit 5, Mockito, MockMvc (tests run on an H2 in-memory database)
-- Docker and Docker Compose
+- Docker and Docker Compose (multi-stage build)
 
 ## Features
 
@@ -35,52 +36,14 @@ A backend REST API where users register, log in, and manage their own tasks. Bui
 
 ## Settings (environment variables)
 
-No secrets are stored in the code. The app reads two environment variables:
+No secrets are stored in the code. The app reads these environment variables:
 
 - `DB_PASSWORD`: the PostgreSQL password
 - `JWT_SECRET`: a long random text (at least 32 characters, no spaces) used to sign tokens
+- `PORT`: server port (optional; defaults to `8080`)
+- `SPRING_DATASOURCE_URL` / `SPRING_DATASOURCE_USERNAME`: database connection overrides used in cloud deployment
 
 ## Run with Docker Compose
 
-1. Install Docker Desktop and Java 21.
+1. Install Docker Desktop.
 2. Create a file named `.env` in the project root:
-
-```
-DB_PASSWORD=choose_a_password
-JWT_SECRET=choose_a_long_random_text_32_chars_or_more
-```
-
-3. Build the jar, then start the app and database:
-
-```
-.\mvnw.cmd clean package
-docker compose up --build
-```
-
-The API is then at http://localhost:8081.
-
-## Example requests
-
-Register and log in:
-
-```
-curl -X POST http://localhost:8081/users -H "Content-Type: application/json" -d "{\"username\":\"carol\",\"password\":\"test123\"}"
-curl -X POST http://localhost:8081/login -H "Content-Type: application/json" -d "{\"username\":\"carol\",\"password\":\"test123\"}"
-```
-
-Use the token from the login reply:
-
-```
-curl http://localhost:8081/tasks -H "Authorization: Bearer YOUR_TOKEN"
-```
-
-## Run the tests
-
-```
-.\mvnw.cmd test
-```
-
-## Notes
-
-- `ddl-auto=update` is used for learning. A production app would use database migrations (for example Flyway).
-- Planned next: Swagger/OpenAPI docs, pagination, deployment.
