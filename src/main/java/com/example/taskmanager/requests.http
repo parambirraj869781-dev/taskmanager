@@ -1,0 +1,28 @@
+POST http://localhost:8080/tasks
+Content-Type: application/json
+
+{
+"title": "Finish Phase 2",
+"done":false
+}
+###
+DELETE http://localhost:8080/tasks/1
+Content-Type: application/json
+
+
+###
+
+PUT http://localhost:8080/tasks/2
+Content-Type: application/json
+
+{
+  "title": "Finish Phase 2",
+  "done" : true
+}
+###
+POST http://localhost:8080/users
+Content-Type: application/json
+
+{
+  "username": "param"
+}
